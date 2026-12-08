@@ -1,0 +1,28 @@
+{
+  "name": "ceejayndosiexam",
+  "version": "1.0.0",
+  "description": "Automated tests for the [Ndosi Test Automation](https://ndosisimplifiedautomation.vercel.app/) site, built with **Playwright + TypeScript** using the page object model.",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jugzin1/CeejayNdosiExam.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/jugzin1/CeejayNdosiExam/issues"
+  },
+  "homepage": "https://github.com/jugzin1/CeejayNdosiExam#readme",
+  "devDependencies": {
+    "@faker-js/faker": "^10.6.0",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "allure-commandline": "^2.46.2",
+    "allure-playwright": "^3.16.0",
+    "dotenv": "^18.0.10",
+    "typescript": "^7.0.2"
+  }
+}
