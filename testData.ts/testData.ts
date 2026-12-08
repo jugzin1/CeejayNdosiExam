@@ -47,4 +47,4 @@ export function createUniqueUser(): NewUser {
     password: `${firstName}@${faker.number.int({ min: 100000, max: 999999 })}`,
     group: REGISTRATION_GROUP,
   };
-}
+}git sta
