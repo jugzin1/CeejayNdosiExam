@@ -1,5 +1,4 @@
-# CeejayExam: Playwright Web and API automation
-
+# CeejayExam: Playwright Web automation
 Automated tests for the [Ndosi Test Automation](https://ndosisimplifiedautomation.vercel.app/) site, built with **Playwright + TypeScript** using the page object model.
 
 The project automate the same scenario:
