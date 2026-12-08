@@ -1,0 +1,57 @@
+name: Playwright Tests
+
+on:
+  # Every push (every commit you push), on any branch
+  push:
+  pull_request:
+    branches: [main]
+  # Every day at 00:00 South African time (= 22:00 UTC the day before)
+  schedule:
+    - cron: '0 22 * * *'
+  # Lets you start a run by hand from the Actions tab
+  workflow_dispatch:
+
+env:
+  ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+  ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+  TZ: Africa/Johannesburg
+
+jobs:
+  web:
+    name: Web tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run web tests
+        run: npx playwright test
+      - name: Build Allure report
+        if: ${{ !cancelled() }}
+        run: npx allure generate allure-results -o allure-report --clean
+      - name: Upload reports and screenshots
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-reports-${{ github.run_number }}
+          path: |
+            web/reports/
+            web/allure-report/
+            web/screenshots/
+            web/test-results/
+          retention-days: 30
