@@ -2,7 +2,7 @@
 
 Automated tests for the [Ndosi Test Automation](https://ndosisimplifiedautomation.vercel.app/) site, built with **Playwright + TypeScript** using the page object model.
 
-Both projects automate the same scenario:
+The project automate the same scenario:
 
 1. Register a new user in the **Do Not Use** group, with details that are unique on every run
 2. Use an admin user to **approve** the new user
