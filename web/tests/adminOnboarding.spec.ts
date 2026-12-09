@@ -2,7 +2,7 @@ import { test, expect } from '../features/customFeatures';
 import { adminUser, createUniqueUser } from '../test-data/testData';
 
 test.describe('New user onboarding to admin @web @regression', () => {
-  test('a newly registered user is approved, made admin and can log in as admin', async ({ user }, testInfo) => {
+   test('a newly registered user is approved, made admin and can log in as admin', async ({ user, admin }, testInfo) => {
     const newUser = createUniqueUser();
     await testInfo.attach('new-user.json', {
       body: JSON.stringify({ ...newUser, password: '***' }, null, 2),
@@ -17,6 +17,17 @@ test.describe('New user onboarding to admin @web @regression', () => {
       expect(message, 'registration alert').toMatch(/success|pending/i);
     });
 
-    // Steps 2 to 6 are added here, one at a time.
+    
+      await test.step('2. Admin approves the new user', async () => {
+      await admin.loginPage.openLoginForm();
+      await admin.loginPage.userLogin(adminUser.email, adminUser.password);
+      await expect(admin.homePage.menuButton).toBeVisible();
+      await admin.homePage.openAdminPanel();
+      await admin.adminPanelPage.openApprovals();
+      await admin.adminPanelPage.approveUser(newUser.email);
+      await admin.adminPanelPage.takeScreenshot(testInfo, '02-approved');
+    });
+
+    // Steps 3 to 6 are added here, one at a time.
   });
 });
