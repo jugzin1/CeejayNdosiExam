@@ -28,6 +28,19 @@ test.describe('New user onboarding to admin @web @regression', () => {
       await admin.adminPanelPage.takeScreenshot(testInfo, '02-approved');
     });
 
-    // Steps 3 to 6 are added here, one at a time.
+      await test.step('3. Admin makes the new user an admin', async () => {
+      await admin.adminPanelPage.openUsers();
+      const messages = await admin.adminPanelPage.changeRole(newUser.email, 'admin');
+      expect(messages.join(' | '), 'role change dialogs').toMatch(/updated to "admin" successfully/i);
+      await admin.adminPanelPage.takeScreenshot(testInfo, '03-made-admin');
+    });
+
+    //     await test.step('4. Log in with the new user', async () => {
+      await user.loginPage.openLoginForm();
+      await user.loginPage.userLogin(newUser.email, newUser.password);
+      await user.homePage.takeScreenshot(testInfo, '04-logged-in');
+    });
+
+    // Steps 5 and 6 are added here, one at a time.Steps 4 to 6 are added here, one at a time.// Steps 3 to 6 are added here, one at a time.
   });
-});
+  
