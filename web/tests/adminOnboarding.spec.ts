@@ -35,12 +35,18 @@ test.describe('New user onboarding to admin @web @regression', () => {
       await admin.adminPanelPage.takeScreenshot(testInfo, '03-made-admin');
     });
 
-    //     await test.step('4. Log in with the new user', async () => {
+    await test.step('4. Log in with the new user', 
+    async () => {
       await user.loginPage.openLoginForm();
       await user.loginPage.userLogin(newUser.email, newUser.password);
       await user.homePage.takeScreenshot(testInfo, '04-logged-in');
     });
 
-    // Steps 5 and 6 are added here, one at a time.Steps 4 to 6 are added here, one at a time.// Steps 3 to 6 are added here, one at a time.
-  });
-  
+      await test.step('5. Verify the new user is logged in', async () => {
+      await expect(user.homePage.menuButton).toBeVisible();
+      await expect(user.homePage.welcomeHeading).toContainText('Welcome');
+      await expect(user.homePage.welcomeHeading).toContainText(newUser.firstName);
+      await user.homePage.takeScreenshot(testInfo, '05-welcome');
+    });
+   });
+});    
